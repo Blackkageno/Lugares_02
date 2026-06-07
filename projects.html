@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Projects — LUGARES Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Barlow:wght@300;400;500;600&family=Oswald:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#05080f;--bg2:#0a0f1c;--surface:#0e1525;--surface2:#131c30;--border:rgba(100,160,255,0.12);--accent:#1e6bff;--accent2:#00d4ff;--gold:#c9a84c;--gold2:#f0cc7a;--text:#e8edf5;--text2:#8a9ab5;--text3:#4a5a78;--success:#00c896;--danger:#ff4a6a;--r:4px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-y:auto}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:64px;background:rgba(5,8,15,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-logo{width:40px;height:40px;border-radius:8px;overflow:hidden;flex-shrink:0}
+.nav-logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.nav-brand-name{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:3px;color:var(--text)}
+.nav-brand-sub{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--gold);letter-spacing:2px;margin-top:2px}
+.nav-links{display:flex;gap:2px}
+.nav-link{font-family:'Oswald',sans-serif;font-size:12px;font-weight:500;letter-spacing:2px;color:var(--text2);padding:6px 12px;border-radius:var(--r);cursor:pointer;transition:all .2s;border:none;background:none;text-transform:uppercase;text-decoration:none;display:inline-block}
+.nav-link:hover{color:var(--text);background:var(--surface)}
+.nav-link.active{color:var(--accent2);background:var(--surface)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text2);border-radius:2px}
+.mobile-drawer{display:none;position:fixed;top:64px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);padding:12px;z-index:199;flex-direction:column;gap:4px}
+.mobile-drawer.open{display:flex}
+.mobile-drawer .nav-link{width:100%;text-align:left;padding:12px 16px;display:block}
+
+/* HERO */
+.page-hero{position:relative;padding:110px 40px 64px;overflow:hidden;border-bottom:1px solid var(--border)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(30,107,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(30,107,255,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-glow{position:absolute;width:700px;height:400px;background:radial-gradient(ellipse,rgba(30,107,255,0.07) 0%,transparent 70%);top:0;left:-80px;pointer-events:none}
+.page-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;display:block;position:relative;z-index:1}
+.page-hero-title{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(38px,6vw,68px);line-height:1;color:var(--text);letter-spacing:-2px;margin-bottom:16px;position:relative;z-index:1}
+.page-hero-title em{color:var(--accent2);font-style:italic}
+.page-hero-desc{font-size:15px;font-weight:300;color:var(--text2);line-height:1.8;max-width:560px;position:relative;z-index:1;margin-bottom:28px}
+.hero-stats{display:flex;gap:44px;flex-wrap:wrap;position:relative;z-index:1}
+.stat-num{font-family:'Playfair Display',serif;font-weight:700;font-size:30px;color:var(--accent2);display:block;line-height:1}
+.stat-lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-top:3px}
+
+/* FILTER */
+.filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:28px 40px;border-bottom:1px solid var(--border);background:var(--bg2)}
+.filter-lbl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-right:4px}
+.filter-btn{font-family:'Oswald',sans-serif;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;padding:7px 18px;border-radius:20px;border:1px solid var(--border);background:none;color:var(--text2);cursor:pointer;transition:all .2s}
+.filter-btn:hover{border-color:var(--accent);color:var(--text)}
+.filter-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* THUMBNAIL GRID */
+.thumb-grid-wrap{padding:48px 40px 60px}
+.thumb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.proj-thumb-item{cursor:pointer;border-radius:8px;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:all .3s}
+.proj-thumb-item:hover{border-color:rgba(30,107,255,0.4);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,0.4)}
+.proj-thumb-item.hidden{display:none}
+.thumb-img{height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background-size:cover !important;background-position:center !important}
+.thumb-badge{position:absolute;top:10px;left:10px;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;border-radius:20px;z-index:2}
+.b-infra{background:rgba(30,107,255,0.2);color:var(--accent2);border:1px solid rgba(30,107,255,0.3)}
+.b-cyber{background:rgba(0,200,150,0.15);color:var(--success);border:1px solid rgba(0,200,150,0.25)}
+.b-civil{background:rgba(201,168,76,0.15);color:var(--gold);border:1px solid rgba(201,168,76,0.25)}
+.thumb-status{position:absolute;bottom:10px;right:10px;display:flex;align-items:center;gap:5px;background:rgba(5,8,15,0.8);padding:3px 8px;border-radius:20px;font-family:'IBM Plex Mono',monospace;font-size:9px;z-index:2}
+.sdot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.s-active{background:var(--success)}
+.s-done{background:var(--accent2)}
+.s-upcoming{background:var(--gold)}
+.thumb-caption{padding:12px 14px;font-family:'Oswald',sans-serif;font-size:13px;font-weight:500;letter-spacing:1px;color:var(--text);border-top:1px solid var(--border);background:var(--surface);line-height:1.3}
+
+/* LIGHTBOX OVERLAY */
+.lightbox{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0.92);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lb-container{background:var(--surface);border:1px solid var(--border);border-radius:12px;width:100%;max-width:1000px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.lb-close{position:absolute;top:14px;right:14px;z-index:10;background:var(--surface2);border:1px solid var(--border);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--text2);transition:all .2s;line-height:1}
+.lb-close:hover{color:var(--text);border-color:var(--danger);background:rgba(255,74,106,0.1)}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:10;background:rgba(5,8,15,0.7);border:1px solid var(--border);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:var(--text2);transition:all .2s;backdrop-filter:blur(4px)}
+.lb-nav:hover{color:var(--text);border-color:var(--accent)}
+.lb-prev{left:14px}
+.lb-next{right:14px}
+.lb-slide{display:none;flex-direction:column;height:100%}
+.lb-slide.active{display:flex}
+.lb-main-img{width:100%;height:360px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .3s;background-size:cover !important;background-position:center !important}
+.lb-thumbstrip{display:flex;gap:8px;padding:12px 16px;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow-x:auto;flex-shrink:0}
+.lb-thumbstrip::-webkit-scrollbar{height:4px}
+.lb-thumbstrip::-webkit-scrollbar-track{background:transparent}
+.lb-thumbstrip::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.lb-thumb{width:60px;height:60px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;border:2px solid transparent;transition:all .2s;background-size:cover !important;background-position:center !important}
+.lb-thumb:hover,.lb-thumb.active{border-color:var(--accent2)}
+.lb-info{padding:20px 24px;overflow-y:auto;flex:1}
+.lb-title{font-family:'Playfair Display',serif;font-weight:700;font-size:20px;color:var(--text);margin-bottom:6px;line-height:1.3}
+.lb-loc{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3);letter-spacing:1px;margin-bottom:10px}
+.lb-desc{font-size:14px;color:var(--text2);line-height:1.7;font-weight:300;margin-bottom:16px}
+.lb-meta{display:flex;gap:24px;flex-wrap:wrap}
+.lb-meta-item .pm-label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase}
+.lb-meta-item .pm-value{font-family:'Oswald',sans-serif;font-size:13px;font-weight:500;color:var(--text);letter-spacing:1px;margin-top:2px}
+.proj-tags{display:flex;gap:6px;flex-wrap:wrap}
+.ptag{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--accent2);background:rgba(0,212,255,0.07);padding:3px 9px;border-radius:3px}
+.lb-counter{position:absolute;bottom:14px;right:16px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3);letter-spacing:1px;z-index:10}
+
+/* CTA */
+.cta-band{background:var(--surface);border-top:1px solid var(--border);padding:64px 40px;text-align:center}
+.cta-title{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(24px,4vw,40px);color:var(--text);margin-bottom:12px}
+.cta-title em{color:var(--accent2);font-style:italic}
+.cta-desc{font-size:15px;color:var(--text2);font-weight:300;max-width:480px;margin:0 auto 28px;line-height:1.8}
+.btn-primary{font-family:'Oswald',sans-serif;font-size:13px;font-weight:500;letter-spacing:3px;text-transform:uppercase;padding:14px 32px;background:var(--accent);color:#fff;border:none;border-radius:var(--r);cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:#2575ff;transform:translateY(-2px);box-shadow:0 8px 30px rgba(30,107,255,0.4)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:28px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.footer-brand{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:3px;color:var(--text3);text-transform:uppercase}
+.footer-links{display:flex;gap:20px}
+.footer-link{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3);text-decoration:none;transition:color .2s}
+.footer-link:hover{color:var(--accent2)}
+.footer-copy{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3)}
+
+/* MOBILE */
+@media(max-width:900px){.thumb-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .page-hero{padding:90px 20px 52px}
+  .filter-bar{padding:20px}
+  .thumb-grid-wrap{padding:32px 20px 48px}
+  .thumb-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .cta-band{padding:48px 20px}
+  footer{padding:24px 20px;flex-direction:column;align-items:flex-start}
+  .lb-main-img{height:220px}
+  .lb-info{padding:16px}
+  .lb-title{font-size:17px}
+}
+@media(max-width:480px){.thumb-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">
+    <div class="nav-logo"><img src="Lugares Logo.png" alt="LUGARES"/></div>
+    <div><div class="nav-brand-name">LUGARES</div><div class="nav-brand-sub">GROUP OF COMPANIES</div></div>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="about.html" onclick="go('about')">About</a>
+    <a class="nav-link" href="services.html" onclick="go('services')">Services</a>
+    <a class="nav-link active" href="projects.html">Projects</a>
+    <a class="nav-link" href="blog.html">Blog</a>
+    <a class="nav-link" href="staff.html" onclick="go('staff')">Staff</a>
+    <a class="nav-link" href="executive.html" onclick="go('executive')">Executive</a>
+    <a class="nav-link" href="payment.html" onclick="go('payment')">Payment</a>
+    <a class="nav-link" href="contact.html" onclick="go('requests')">Contact</a>
+  </div>
+  <button class="hamburger" onclick="document.getElementById('md').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-drawer" id="md">
+  <a class="nav-link" href="index.html">Home</a>
+  <a class="nav-link" href="about.html" onclick="go('about')">About</a>
+  <a class="nav-link" href="services.html" onclick="go('services')">Services</a>
+  <a class="nav-link active" href="projects.html">Projects</a>
+  <a class="nav-link" href="blog.html">Blog</a>
+  <a class="nav-link" href="contact.html" onclick="go('requests')">Contact</a>
+</div>
+
+<div class="page-hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <span class="page-eyebrow">Our Work</span>
+  <h1 class="page-hero-title">Projects &amp; <em>Portfolio</em></h1>
+  <p class="page-hero-desc">Click any project to view details and a full image gallery. Filter by category to explore our infrastructure, cyber, and civil works.</p>
+  <div class="hero-stats">
+    <div><span class="stat-num">200+</span><span class="stat-lbl">Projects Delivered</span></div>
+    <div><span class="stat-num">47</span><span class="stat-lbl">Counties Reached</span></div>
+    <div><span class="stat-num">12</span><span class="stat-lbl">Active Sites</span></div>
+    <div><span class="stat-num">10+</span><span class="stat-lbl">Years Experience</span></div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <span class="filter-lbl">Filter:</span>
+  <button class="filter-btn active" onclick="filterProjects('all',this)">All Projects</button>
+  <button class="filter-btn" onclick="filterProjects('infrastructure',this)">Infrastructure</button>
+  <button class="filter-btn" onclick="filterProjects('cyber',this)">Cyber Services</button>
+  <button class="filter-btn" onclick="filterProjects('civil',this)">Civil Works</button>
+</div>
+
+<div class="thumb-grid-wrap">
+  <div class="thumb-grid" id="thumbGrid">
+    
+    <div class="proj-thumb-item" data-cat="infrastructure" onclick="openLightbox('p1')" title="Nairobi Urban Corridor Development">
+      <div class="thumb-img" style="background:linear-gradient(rgba(10,22,40,0.45),rgba(14,32,68,0.75)),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=500&q=80')">
+        <span class="thumb-badge b-infra">Infrastructure</span>
+        <div class="thumb-status"><span class="sdot s-active"></span><span style="color:var(--success)">Active</span></div>
+      </div>
+      <div class="thumb-caption">Nairobi Urban Corridor Development</div>
+    </div>
+
+    <div class="proj-thumb-item" data-cat="cyber" onclick="openLightbox('p2')" title="KRA eTIMS National Rollout">
+      <div class="thumb-img" style="background:linear-gradient(rgba(5,26,16,0.45),rgba(9,43,26,0.75)),url('https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=500&q=80')">
+        <span class="thumb-badge b-cyber">Cyber Services</span>
+        <div class="thumb-status"><span class="sdot s-done"></span><span style="color:var(--accent2)">Completed</span></div>
+      </div>
+      <div class="thumb-caption">KRA eTIMS National Rollout</div>
+    </div>
+
+    <div class="proj-thumb-item" data-cat="civil" onclick="openLightbox('p3')" title="Mombasa–Nairobi Service Road Rehabilitation">
+      <div class="thumb-img" style="background:linear-gradient(rgba(21,14,0,0.45),rgba(36,24,0,0.75)),url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=500&q=80')">
+        <span class="thumb-badge b-civil">Civil Works</span>
+        <div class="thumb-status"><span class="sdot s-done"></span><span style="color:var(--accent2)">Completed</span></div>
+      </div>
+      <div class="thumb-caption">Mombasa–Nairobi Service Road Rehabilitation</div>
+    </div>
+
+    <div class="proj-thumb-item" data-cat="cyber" onclick="openLightbox('p4')" title="Enterprise Security Audit — Banking Sector">
+      <div class="thumb-img" style="background:linear-gradient(rgba(4,13,26,0.45),rgba(8,22,40,0.75)),url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=500&q=80')">
+        <span class="thumb-badge b-cyber">Cyber Services</span>
+        <div class="thumb-status"><span class="sdot s-active"></span><span style="color:var(--success)">Active</span></div>
+      </div>
+      <div class="thumb-caption">Enterprise Security Audit — Banking Sector</div>
+    </div>
+
+    <div class="proj-thumb-item" data-cat="infrastructure" onclick="openLightbox('p5')" title="Kisumu Lakefront Commercial Hub">
+      <div class="thumb-img" style="background:linear-gradient(rgba(10,15,32,0.45),rgba(13,24,48,0.75)),url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=500&q=80')">
+        <span class="thumb-badge b-infra">Infrastructure</span>
+        <div class="thumb-status"><span class="sdot s-upcoming"></span><span style="color:var(--gold)">Upcoming</span></div>
+      </div>
+      <div class="thumb-caption">Kisumu Lakefront Commercial Hub</div>
+    </div>
+
+    <div class="proj-thumb-item" data-cat="civil" onclick="openLightbox('p6')" title="Turkana Flood Mitigation — Phase 1">
+      <div class="thumb-img" style="background:linear-gradient(rgba(15,8,0,0.45),rgba(28,16,0,0.75)),url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=500&q=80')">
+        <span class="thumb-badge b-civil">Civil Works</span>
+        <div class="thumb-status"><span class="sdot s-done"></span><span style="color:var(--accent2)">Completed</span></div>
+      </div>
+      <div class="thumb-caption">Turkana Flood Mitigation — Phase 1</div>
+    </div>
+
+    <div class="proj-thumb-item" data-cat="infrastructure" onclick="openLightbox('p7')" title="Thika Road Pedestrian Bridges">
+      <div class="thumb-img" style="background:linear-gradient(rgba(8,10,30,0.45),rgba(12,16,48,0.75)),url('https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=500&q=80')">
+        <span class="thumb-badge b-infra">Infrastructure</span>
+        <div class="thumb-status"><span class="sdot s-active"></span><span style="color:var(--success)">Active</span></div>
+      </div>
+      <div class="thumb-caption">Thika Road Pedestrian Bridges</div>
+    </div>
+
+    <div class="proj-thumb-item" data-cat="cyber" onclick="openLightbox('p8')" title="County Government Network Infrastructure">
+      <div class="thumb-img" style="background:linear-gradient(rgba(3,13,18,0.45),rgba(5,21,32,0.75)),url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=500&q=80')">
+        <span class="thumb-badge b-cyber">Cyber Services</span>
+        <div class="thumb-status"><span class="sdot s-done"></span><span style="color:var(--accent2)">Completed</span></div>
+      </div>
+      <div class="thumb-caption">County Government Network Infrastructure</div>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightboxOutside(event)">
+  <div class="lb-container">
+    <button class="lb-close" onclick="closeLightbox()">✕</button>
+    <button class="lb-nav lb-prev" onclick="prevProject()">‹</button>
+    <button class="lb-nav lb-next" onclick="nextProject()">›</button>
+    <span class="lb-counter" id="lbCounter"></span>
+    
+  <div class="lb-slide" id="p1">
+    <div class="lb-main-img" id="main-p1" style="background:linear-gradient(rgba(10,22,40,0.3),rgba(14,32,68,0.4)),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80')"></div>
+    <div class="lb-thumbstrip">
+      <div class="lb-thumb" style="background:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=150&q=80')" onclick="setThumb(this,'linear-gradient(rgba(10,22,40,0.3),rgba(14,32,68,0.4)),url(\'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80\')')"></div>
+      <div class="lb-thumb" style="background:url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=150&q=80')" onclick="setThumb(this,'linear-gradient(rgba(13,30,56,0.3),rgba(18,38,80,0.4)),url(\'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=80\')')"></div>
+      <div class="lb-thumb" style="background:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=150&q=80')" onclick="setThumb(this,'linear-gradient(rgba(7,16,32,0.3),rgba(10,24,48,0.4)),url(\'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80\')')"></div>
+    </div>
+    <div class="lb-info">
+      <div class="lb-title">Nairobi Urban Corridor Development</div>
+      <div class="lb-loc">📍 Nairobi County</div>
+      <p class="lb-desc">14km urban corridor linking the CBD to Westlands — road widening, drainage systems, pedestrian walkways, and smart street lighting.</p>
+      <div class="lb-meta">
+        <div class="lb-meta-item"><div class="pm-label">Value</div><div class="pm-value">KES 2.4B</div></div>
+        <div class="lb-meta-item"><div class="pm-label">Timeline</div><div class="pm-value">2023–2025</div></div>
+        <div class="lb-meta-item"><div class="pm-label">Client</div><div class="pm-value">Nairobi City County</div></div>
+        <div class="lb-meta-item"><div class="pm-label">Status</div><div class="pm-value" style="color:var(--success)">Active</div></div>
+      </div>
+      <div class="proj-tags" style="margin-top:12px"><span class="ptag">Road Networks</span><span class="ptag">Urban Planning</span><span class="ptag">Drainage</span></div>
+    </div>
+  </div>
+
+  <div class="lb-slide" id="p2">
+    <div class="lb-main-img" id="main-p2" style="background:linear-gradient(rgba(5,26,16,0.3),rgba(9,43,26,0.4)),url('https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80')"></div>
+    <div class="lb-thumbstrip">
+      <div class="lb-thumb" style="background:url('https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=150&q=80')" onclick="setThumb(this,'linear-gradient(rgba(5,26,16,0.3),rgba(9,43,26,0.4)),url(\'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80\')')"></div>
+      <div class="lb-thumb" style="background:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=150&q=80')" onclick="setThumb(this,'linear-gradient(rgba(10,30,40,0.3),rgba(15,45,60,0.4)),url(\'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80\')')"></div>
+    </div>
+    <div class="lb-info">
+      <div class="lb-title">KRA eTIMS National Rollout</div>
+      <div class="lb-loc">📍 Nationwide</div>
+      <p class="lb-desc">End-to-end eTIMS integration for 300+ businesses ensuring VAT compliance and real-time invoice transmission to KRA.</p>
+      <div class="lb-meta">
+        <div class="lb-meta-item"><div class="pm-label">Timeline</div><div class="pm-value">2024</div></div>
+        <div class="lb-meta-item"><div class="pm-label">Client</div><div class="pm-value">300+ Businesses</div></div>
+        <div class="lb-meta-item"><div class="pm-label">Status</div><div class="pm-value" style="color:var(--accent2)">Completed</div></div>
+      </div>
+      <div class="proj-tags" style="margin-top:12px"><span class="ptag">eTIMS</span><span class="ptag">Tax Compliance</span><span class="ptag">ERP</span></div>
+    </div>
+  </div>
+
+  <div class="lb-slide" id="p3">
+    <div class="lb-main-img" id="main-p3" style="background:linear-gradient(rgba(21,14,0,0.3),rgba(36,24,0,0.4)),url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=80')"></div>
+    <div class="lb-thumbstrip">
+      <div class="lb-thumb" style="background:url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=150&q=80')" onclick="setThumb(this,'linear-gradient(rgba(21,14,0,0.3),rgba(36,24,0,0.4)),url(\'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=80\')')"></div>
+      <div class="lb-thumb" style="background:url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=150&q=80')" onclick="setThumb(this,'linear-gradient(rgba(30,20,5,0.3),rgba(50,35,10,0.4)),url(\'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1000&q=80\')')"></div>
+    </div>
+    <div class="lb-info">
+      <div class="lb-title">Mombasa–Nairobi Service Road Rehabilitation</div>
+      <div class="lb-loc">📍 Machakos & Makueni Counties</div>
+      <p class="lb-desc">87km of service road rehabilitation including grading, gravelling, culvert installation, and drainage improvements along the SGR corridor.</p>
+      <div class="lb-meta">
+        <div class="lb-meta-item"><div class="pm-label">Timeline</div><div class="pm-value">2023</div></div>
+        <div class="lb-meta-item"><div class="pm-label">Client</div><div class="pm-value">National Government</div></div>
+        <div class="lb-meta-item"><div class="pm-label">Status</div><div class="pm-value" style="color:var(--accent2)">Completed</div></div>
+      </div>
+      <div class="proj-tags" style="margin-top:12px"><span class="ptag">Road Rehab</span><span class="ptag">Culverts</span><span class="ptag">Grading</span></div>
+    </div>
+  </div>
+
+  <div class="lb-slide" id="p4">
+    <div class="lb-main-img" id="main-p4" style="background:linear-gradient(rgba(4,13,26,0.3),rgba(8,22,40,0.4)),url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80')"></div>
+    <div class="lb-thumbstrip">
+      <div class="lb-thumb" style="background:url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=150&q=80')" onclick="setThumb(this,'linear-gradient(rgba(4,13,26,0.3),rgba(8,22,40,0.4)),url(\'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80\')')"></div>
+      <div class="lb-thumb" style="background:url('https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=150&q=80')" onclick="setThumb(this,'linear-gradient(rgba(6,15,30,0.3),rgba(10,24,46,0.4)),url(\'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80\')')"></div>
+    </div>
+    <div class="lb-info">
+      <div class="lb-title">Enterprise Security Audit — Banking Sector</div>
+      <div class="lb-loc">📍 Nairobi & Mombasa</div>
+      <p class="lb-desc">Comprehensive cybersecurity assessments for three Kenyan banks — penetration testing, vulnerability remediation, and staff training.</p>
+      <div class="lb-meta">
+        <div class="lb-meta-item"><div class="pm-label">Timeline</div><div class="pm-value">2024–2025</div></div>
+        <div class="lb-meta-item"><div class="pm-label">Client</div><div class="pm-value">3 Tier-2 Banks</div></div>
+        <div class="lb-meta-item"><div class="pm-label">Status</div><div class="pm-value" style="color:var(--success)">Active</div></div>
+      </div>
+      <div class="proj-tags" style="margin-top:12px"><span class="ptag">Pen Testing</span><span class="ptag">ISO 27001</span><span class="ptag">Training</span></div>
+    </div>
+  </div>
+
+  <div class="lb-slide" id="p5">
+    <div class="lb-main-img" id="main-p5" style="background:linear-gradient(rgba(10,15,32,0.3),rgba(13,24,48,0.4)),url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80')"></div>
+    <div class="lb-thumbstrip">
+      <div class="lb-thumb" style="background:url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=150&q=80')" onclick="setThumb(this,'linear-gradient(rgba(10,15,32,0.3),rgba(13,24,48,0.4)),url(\'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80\')')"></div>
+      <div class="lb-thumb" style="background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=150&q=80')" onclick="setThumb(this,'linear-gradient(rgba(12,20,40,0.3),rgba(18,28,55,0.4)),url(\'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80\')')"></div>
+    </div>
+    <div class="lb-info">
+      <div class="lb-title">Kisumu Lakefront Commercial Hub</div>
+      <div class="lb-loc">📍 Kisumu County</div>
+      <p class="lb-desc">6-floor mixed-use commercial building on the Kisumu lakefront featuring retail floors, office spaces, and a rooftop events venue.</p>
+      <div class="lb-meta">
+        <div class="lb-meta-item"><div class="pm-label">Timeline</div><div class="pm-value">Q2 2025</div></div>
+        <div class="lb-meta-item"><div class="pm-label">Client</div><div class="pm-value">Private Developer</div></div>
+        <div class="lb-meta-item"><div class="pm-label">Status</div><div class="pm-value" style="color:var(--gold)">Upcoming</div></div>
+      </div>
+      <div class="proj-tags" style="margin-top:12px"><span class="ptag">Commercial</span><span class="ptag">Mixed-Use</span><span class="ptag">Construction</span></div>
+    </div>
+  </div>
+
+  <div class="lb-slide" id="p6">
+    <div class="lb-main-img" id="main-p6" style="background:linear-gradient(rgba(15,8,0,0.3),rgba(28,16,0,0.4)),url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80')"></div>
+    <div class="lb-thumbstrip">
+      <div class="lb-thumb" style="background:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=150&q=80')" onclick="setThumb(this,'linear-gradient(rgba(15,8,0,0.3),rgba(28,16,0,0.4)),url(\'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80\')')"></div>
+      <div class="lb-thumb" style="background:url('https://images.unsplash.com/photo-1518098268026-4e43a1a009de?auto=format&fit=crop&w=150&q=80')" onclick="setThumb(this,'linear-gradient(rgba(20,12,3,0.3),rgba(35,22,6,0.4)),url(\'https://images.unsplash.com/photo-1518098268026-4e43a1a009de?auto=format&fit=crop&w=1000&q=80\')')"></div>
+    </div>
+    <div class="lb-info">
+      <div class="lb-title">Turkana Flood Mitigation — Phase 1</div>
+      <div class="lb-loc">📍 Turkana County</div>
+      <p class="lb-desc">34km of earth channels and 12 retention structures protecting 8,000+ households from seasonal flooding across three sub-counties.</p>
+      <div class="lb-meta">
+        <div class="lb-meta-item"><div class="pm-label">Timeline</div><div class="pm-value">2023</div></div>
+        <div class="lb-meta-item"><div class="pm-label">Client</div><div class="pm-value">Turkana County Govt</div></div>
+        <div class="lb-meta-item"><div class="pm-label">Status</div><div class="pm-value" style="color:var(--accent2)">Completed</div></div>
+      </div>
+      <div class="proj-tags" style="margin-top:12px"><span class="ptag">Flood Control</span><span class="ptag">Drainage</span><span class="ptag">Community</span></div>
+    </div>
+  </div>
+
+  <div class="lb-slide" id="p7">
+    <div class="lb-main-img" id="main-p7" style="background:linear-gradient(rgba(8,10,30,0.3),rgba(12,16,48,0.4)),url('https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1000&q=80')"></div>
+    <div class="lb-thumbstrip">
+      <div class="lb-thumb" style="background:url('https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=150&q=80')" onclick="setThumb(this,'linear-gradient(rgba(8,10,30,0.3),rgba(12,16,48,0.4)),url(\'https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1000&q=80\')')"></div>
+      <div class="lb-thumb" style="background:url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=150&q=80')" onclick="setThumb(this,'linear-gradient(rgba(10,12,34,0.3),rgba(14,18,52,0.4)),url(\'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1000&q=80\')')"></div>
+    </div>
+    <div class="lb-info">
+      <div class="lb-title">Thika Road Pedestrian Bridges</div>
+      <div class="lb-loc">📍 Kiambu County</div>
+      <p class="lb-desc">Four steel-and-concrete pedestrian bridges on the A2 highway improving safety for 15,000+ daily pedestrians.</p>
+      <div class="lb-meta">
+        <div class="lb-meta-item"><div class="pm-label">Timeline</div><div class="pm-value">2024–2025</div></div>
+        <div class="lb-meta-item"><div class="pm-label">Client</div><div class="pm-value">KeNHA</div></div>
+        <div class="lb-meta-item"><div class="pm-label">Status</div><div class="pm-value" style="color:var(--success)">Active</div></div>
+      </div>
+      <div class="proj-tags" style="margin-top:12px"><span class="ptag">Bridges</span><span class="ptag">Highway</span><span class="ptag">Safety</span></div>
+    </div>
+  </div>
+
+  <div class="lb-slide" id="p8">
+    <div class="lb-main-img" id="main-p8" style="background:linear-gradient(rgba(3,13,18,0.3),rgba(5,21,32,0.4)),url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80')"></div>
+    <div class="lb-thumbstrip">
+      <div class="lb-thumb" style="background:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=150&q=80')" onclick="setThumb(this,'linear-gradient(rgba(3,13,18,0.3),rgba(5,21,32,0.4)),url(\'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80\')')"></div>
+      <div class="lb-thumb" style="background:url('https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=150&q=80')" onclick="setThumb(this,'linear-gradient(rgba(5,15,22,0.3),rgba(8,25,35,0.4)),url(\'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=1000&q=80\')')"></div>
+    </div>
+    <div class="lb-info">
+      <div class="lb-title">County Government Network Infrastructure</div>
+      <div class="lb-loc">📍 Nakuru, Nyeri & Meru</div>
+      <p class="lb-desc">Enterprise LAN/WAN across three county headquarters connecting 200+ workstations with managed switches and fibre uplinks.</p>
+      <div class="lb-meta">
+        <div class="lb-meta-item"><div class="pm-label">Timeline</div><div class="pm-value">2023</div></div>
+        <div class="lb-meta-item"><div class="pm-label">Client</div><div class="pm-value">3 County Governments</div></div>
+        <div class="lb-meta-item"><div class="pm-label">Status</div><div class="pm-value" style="color:var(--accent2)">Completed</div></div>
+      </div>
+      <div class="proj-tags" style="margin-top:12px"><span class="ptag">Networking</span><span class="ptag">LAN/WAN</span><span class="ptag">Government</span></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="cta-band">
+  <h2 class="cta-title">Have a <em>Project</em> in Mind?</h2>
+  <p class="cta-desc">Whether it's a road network, commercial building, or enterprise cyber solution — LUGARES Group delivers.</p>
+  <a href="lug.html" class="btn-primary" onclick="go('requests')">Start a Conversation</a>
+</div>
+
+<footer>
+  <div class="footer-brand">LUGARES Group of Companies</div>
+  <div class="footer-links">
+    <a href="lug.html" class="footer-link">Home</a>
+    <a href="blog.html" class="footer-link">Blog</a>
+    <a href="lug.html" class="footer-link" onclick="go('requests')">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 LUGARES Group of Companies · Nairobi, Kenya</div>
+</footer>
+
+<script>
+const ALL_IDS = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8'];
+let currentIndex = 0;
+
+function go(section) { sessionStorage.setItem('lugSection', section); }
+
+// Filter
+function filterProjects(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.proj-thumb-item').forEach(c => {
+    (cat === 'all' || c.dataset.cat === cat) ? c.classList.remove('hidden') : c.classList.add('hidden');
+  });
+}
+
+// Lightbox open
+function openLightbox(id) {
+  currentIndex = ALL_IDS.indexOf(id);
+  showSlide(currentIndex);
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeLightboxOutside(e) {
+  if (e.target === document.getElementById('lightbox')) closeLightbox();
+}
+
+function showSlide(idx) {
+  document.querySelectorAll('.lb-slide').forEach(s => s.classList.remove('active'));
+  const slide = document.getElementById(ALL_IDS[idx]);
+  if (slide) {
+    slide.classList.add('active');
+    // activate first thumb
+    const firstThumb = slide.querySelector('.lb-thumb');
+    if (firstThumb) {
+      slide.querySelectorAll('.lb-thumb').forEach(t => t.classList.remove('active'));
+      firstThumb.classList.add('active');
+    }
+  }
+  document.getElementById('lbCounter').textContent = (idx + 1) + ' / ' + ALL_IDS.length;
+}
+
+function nextProject() {
+  currentIndex = (currentIndex + 1) % ALL_IDS.length;
+  showSlide(currentIndex);
+}
+
+function prevProject() {
+  currentIndex = (currentIndex - 1 + ALL_IDS.length) % ALL_IDS.length;
+  showSlide(currentIndex);
+}
+
+function setThumb(el, bg) {
+  const slide = el.closest('.lb-slide');
+  const mainImg = slide.querySelector('.lb-main-img');
+  mainImg.style.background = bg;
+  slide.querySelectorAll('.lb-thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Keyboard nav
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'ArrowRight') nextProject();
+  if (e.key === 'ArrowLeft') prevProject();
+  if (e.key === 'Escape') closeLightbox();
+});
+</script>
+</body>
+</html>

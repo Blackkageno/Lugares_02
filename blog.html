@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Blog — LUGARES Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Barlow:wght@300;400;500;600&family=Oswald:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#05080f;--bg2:#0a0f1c;--sf:#0e1525;--sf2:#131c30;--bd:rgba(100,160,255,0.12);--ac:#1e6bff;--ac2:#00d4ff;--gd:#c9a84c;--gd2:#f0cc7a;--tx:#e8edf5;--tx2:#8a9ab5;--tx3:#4a5a78;--ok:#00c896;--r:4px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-y:auto}
+body{background:var(--bg);color:var(--tx);font-family:'Barlow',sans-serif;min-height:100vh;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:64px;background:rgba(5,8,15,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.nb{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nl{width:40px;height:40px;border-radius:8px;overflow:hidden;flex-shrink:0}
+.nl img{width:100%;height:100%;object-fit:contain;background:#fff}
+.nbn{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:3px;color:var(--tx)}
+.nbs{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--gd);letter-spacing:2px;margin-top:2px}
+.nls{display:flex;gap:2px}
+.nk{font-family:'Oswald',sans-serif;font-size:12px;font-weight:500;letter-spacing:2px;color:var(--tx2);padding:6px 12px;border-radius:var(--r);cursor:pointer;transition:all .2s;border:none;background:none;text-transform:uppercase;text-decoration:none;display:inline-block}
+.nk:hover,.nk.act{color:var(--tx);background:var(--sf)}
+.nk.act{color:var(--ac2)}
+.hb{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none}
+.hb span{display:block;width:22px;height:2px;background:var(--tx2);border-radius:2px}
+.mob{display:none;position:fixed;top:64px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--bd);padding:12px;z-index:199;flex-direction:column;gap:4px}
+.mob.open{display:flex}
+.mob .nk{width:100%;text-align:left;padding:12px 16px;display:block}
+.hero{position:relative;padding:110px 40px 64px;overflow:hidden;border-bottom:1px solid var(--bd)}
+.hg{position:absolute;inset:0;background-image:linear-gradient(rgba(30,107,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(30,107,255,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hgl{position:absolute;width:700px;height:500px;background:radial-gradient(ellipse,rgba(201,168,76,0.06) 0%,transparent 70%);top:0;right:-80px;pointer-events:none}
+.ey{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--gd);text-transform:uppercase;margin-bottom:14px;display:block;position:relative;z-index:1}
+.ht{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(38px,6vw,68px);line-height:1;color:var(--tx);letter-spacing:-2px;margin-bottom:16px;position:relative;z-index:1}
+.ht em{color:var(--gd);font-style:italic}
+.hd{font-size:15px;font-weight:300;color:var(--tx2);line-height:1.8;max-width:560px;position:relative;z-index:1}
+.wrap{max-width:1160px;margin:0 auto;padding:56px 40px}
+.feat{display:grid;grid-template-columns:1fr 1fr;background:var(--sf);border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-bottom:48px;transition:border-color .3s}
+.feat:hover{border-color:rgba(201,168,76,0.3)}
+.fv{display:flex;align-items:center;justify-content:center;min-height:280px;position:relative;background:#0a0d1f;overflow:hidden}
+.fv img{width:100%;height:100%;object-fit:cover;opacity:0.75}
+.fvl{position:absolute;bottom:16px;left:16px;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--gd);background:rgba(5,8,15,0.85);backdrop-filter:blur(4px);border:1px solid rgba(201,168,76,0.3);padding:4px 11px;border-radius:3px;text-transform:uppercase;z-index:2}
+.fb2{padding:36px 32px;display:flex;flex-direction:column;justify-content:center}
+.pcat{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:4px 11px;border-radius:3px;margin-bottom:14px;width:fit-content}
+.pc-n{background:rgba(30,107,255,0.1);color:var(--ac2);border:1px solid rgba(30,107,255,0.2)}
+.pc-i{background:rgba(201,168,76,0.1);color:var(--gd);border:1px solid rgba(201,168,76,0.2)}
+.pc-c{background:rgba(0,200,150,0.1);color:var(--ok);border:1px solid rgba(0,200,150,0.2)}
+.pc-inf{background:rgba(30,107,255,0.1);color:var(--ac2);border:1px solid rgba(30,107,255,0.2)}
+.ftitle{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(18px,2vw,26px);color:var(--tx);line-height:1.3;margin-bottom:12px}
+.fexc{font-size:14px;color:var(--tx2);line-height:1.8;font-weight:300;margin-bottom:20px}
+.byl{display:flex;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.byd{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--tx3)}
+.bya{color:var(--ac2)}
+.brd{font-family:'Oswald',sans-serif;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--ac2);background:none;border:1px solid rgba(0,212,255,0.2);padding:9px 20px;border-radius:var(--r);cursor:pointer;transition:all .3s;display:inline-block}
+.brd:hover{background:var(--ac);border-color:var(--ac);color:#fff}
+.cats{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.cb{font-family:'Oswald',sans-serif;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;padding:7px 18px;border-radius:20px;border:1px solid var(--bd);background:none;color:var(--tx2);cursor:pointer;transition:all .2s}
+.cb:hover{border-color:var(--gd);color:var(--tx)}
+.cb.on{background:var(--gd);border-color:var(--gd);color:#000}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:48px}
+.bcard{background:var(--sf);border:1px solid var(--bd);border-radius:8px;overflow:hidden;transition:all .3s}
+.bcard:hover{border-color:rgba(30,107,255,0.3);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,0.3)}
+.bcard.hide{display:none}
+.bthumb{height:148px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--bg2)}
+.bthumb img{width:100%;height:100%;object-fit:cover;opacity:0.8;transition:transform 0.3s}
+.bcard:hover .bthumb img{transform:scale(1.05);opacity:1}
+.bbody{padding:18px}
+.btitle{font-family:'Playfair Display',serif;font-weight:700;font-size:15px;color:var(--tx);margin-bottom:8px;line-height:1.4}
+.bexc{font-size:13px;color:var(--tx2);line-height:1.6;font-weight:300;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nl-box{background:var(--sf2);border:1px solid var(--bd);border-radius:10px;padding:44px 40px;text-align:center;position:relative;overflow:hidden}
+.nl-box::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;background:radial-gradient(circle,rgba(201,168,76,0.06) 0%,transparent 70%);pointer-events:none}
+.nlt{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(20px,3vw,28px);color:var(--tx);margin-bottom:8px}
+.nlt em{color:var(--gd);font-style:italic}
+.nld{font-size:14px;color:var(--tx2);font-weight:300;margin-bottom:22px}
+.nlf{display:flex;gap:10px;max-width:440px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.nli{flex:1;min-width:200px;padding:11px 14px;background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);color:var(--tx);font-family:'Barlow',sans-serif;font-size:14px;outline:none;transition:border-color .2s}
+.nli:focus{border-color:var(--gd)}
+.nli::placeholder{color:var(--tx3)}
+.nlb{font-family:'Oswald',sans-serif;font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;padding:11px 24px;background:var(--gd);color:#000;border:none;border-radius:var(--r);cursor:pointer;transition:all .2s}
+.nlb:hover{background:var(--gd2)}
+footer{border-top:1px solid var(--bd);padding:28px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.fbr{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:3px;color:var(--tx3);text-transform:uppercase}
+.fls{display:flex;gap:20px}
+.fl{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--tx3);text-decoration:none;transition:color .2s}
+.fl:hover{color:var(--ac2)}
+.fcp{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--tx3)}
+@media(max-width:768px){nav{padding:0 20px}.nls{display:none}.hb{display:flex}.hero{padding:90px 20px 52px}.wrap{padding:36px 20px}.feat{grid-template-columns:1fr}.fv{min-height:160px}.fb2{padding:22px 20px}.bgrid{grid-template-columns:1fr}.nl-box{padding:32px 20px}.nlf{flex-direction:column}.nli{min-width:unset}footer{padding:24px 20px;flex-direction:column;align-items:flex-start}}
+@media(min-width:769px) and (max-width:1024px){.bgrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nb" href="index.html"><div class="nl"><img src="Lugares Logo.png" alt="L"/></div><div><div class="nbn">LUGARES</div><div class="nbs">GROUP OF COMPANIES</div></div></a>
+  <div class="nls">
+    <a class="nk" href="index.html">Home</a>
+    <a class="nk" href="about.html" onclick="go('about')">About</a>
+    <a class="nk" href="services.html" onclick="go('services')">Services</a>
+    <a class="nk" href="projects.html">Projects</a>
+    <a class="nk act" href="blog.html">Blog</a>
+    <a class="nk" href="staff.html" onclick="go('staff')">Staff</a>
+    <a class="nk" href="executive.html" onclick="go('executive')">Executive</a>
+    <a class="nk" href="payment.html" onclick="go('payment')">Payment</a>
+    <a class="nk" href="contact.html" onclick="go('requests')">Contact</a>
+  </div>
+  <button class="hb" onclick="document.getElementById('md').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob" id="md">
+  <a class="nk" href="index.html">Home</a>
+  <a class="nk" href="about.html" onclick="go('about')">About</a>
+  <a class="nk" href="services.html" onclick="go('services')">Services</a>
+  <a class="nk" href="projects.html">Projects</a>
+  <a class="nk act" href="blog.html">Blog</a>
+  <a class="nk" href="contact.html" onclick="go('requests')">Contact</a>
+</div>
+<div class="hero">
+  <div class="hg"></div><div class="hgl"></div>
+  <span class="ey">Insights &amp; Updates</span>
+  <h1 class="ht">News &amp; <em>Blog</em></h1>
+  <p class="hd">Company announcements, industry insights, and expert perspectives on Kenya's infrastructure and cyber landscape.</p>
+</div>
+<div class="wrap">
+  <div class="feat">
+    <div class="fv"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80" alt="Nairobi Urban Corridor Construction"/><div class="fvl">Featured</div></div>
+    <div class="fb2">
+      <span class="pcat pc-n">Company News</span>
+      <h2 class="ftitle">LUGARES Awarded KES 2.4B Nairobi Urban Corridor Contract</h2>
+      <p class="fexc">LUGARES Group has been awarded one of its largest infrastructure contracts — a KES 2.4 billion engagement with Nairobi City County to develop a 14km urban corridor linking the CBD to Westlands. Work begins Q1 2025.</p>
+      <div class="byl"><span class="byd">March 5, 2025</span><span class="byd">5 min read</span><span class="byd bya">LUGARES Communications</span></div>
+      <button class="brd">Read Article →</button>
+    </div>
+  </div>
+  <div class="cats">
+    <button class="cb on" onclick="filt('all',this)">All</button>
+    <button class="cb" onclick="filt('news',this)">Company News</button>
+    <button class="cb" onclick="filt('insights',this)">Insights</button>
+    <button class="cb" onclick="filt('cyber',this)">Cyber</button>
+    <button class="cb" onclick="filt('infra',this)">Infrastructure</button>
+  </div>
+  <div class="bgrid">
+<div class="bcard" data-cat="insights">
+  <div class="bthumb"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80" alt="Cybersecurity Target"/></div>
+  <div class="bbody">
+    <span class="pcat pc-i">Insights</span>
+    <div class="btitle">Why Kenya's SMEs Are the Biggest Cybersecurity Target in 2025</div>
+    <div class="bexc">Small businesses lack dedicated IT teams, making them prime targets. We break down the most common attack vectors and how to defend against them.</div>
+    <div class="byl"><span class="byd">Feb 28, 2025</span><span class="byd">7 min read</span></div>
+    <button class="brd">Read More →</button>
+  </div>
+</div>
+<div class="bcard" data-cat="infra">
+  <div class="bthumb"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80" alt="Infrastructure Blueprint"/></div>
+  <div class="bbody">
+    <span class="pcat pc-inf">Infrastructure</span>
+    <div class="btitle">Understanding Kenya's Vision 2030 Infrastructure Blueprint</div>
+    <div class="bexc">A practical breakdown of Kenya's key infrastructure priorities and where LUGARES fits into the national development agenda.</div>
+    <div class="byl"><span class="byd">Feb 14, 2025</span><span class="byd">6 min read</span></div>
+    <button class="brd">Read More →</button>
+  </div>
+</div>
+<div class="bcard" data-cat="news">
+  <div class="bthumb"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="New Nairobi Office"/></div>
+  <div class="bbody">
+    <span class="pcat pc-n">Company News</span>
+    <div class="btitle">LUGARES Expands Cyber Division with New Nairobi Office</div>
+    <div class="bexc">We are pleased to announce our dedicated Cyber Services office in Westlands, housing 20 specialists focused on enterprise digital security.</div>
+    <div class="byl"><span class="byd">Jan 30, 2025</span><span class="byd">3 min read</span></div>
+    <button class="brd">Read More →</button>
+  </div>
+</div>
+<div class="bcard" data-cat="cyber">
+  <div class="bthumb"><img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80" alt="Digital Compliance"/></div>
+  <div class="bbody">
+    <span class="pcat pc-c">Cyber</span>
+    <div class="btitle">KRA eTIMS: What Every Business Must Know Before July 2025</div>
+    <div class="bexc">The deadline is approaching. A plain-language guide to compliance, what happens if you miss it, and how LUGARES can integrate it in days.</div>
+    <div class="byl"><span class="byd">Jan 20, 2025</span><span class="byd">8 min read</span></div>
+    <button class="brd">Read More →</button>
+  </div>
+</div>
+<div class="bcard" data-cat="infra">
+  <div class="bthumb"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80" alt="Arid Land Construction"/></div>
+  <div class="bbody">
+    <span class="pcat pc-inf">Infrastructure</span>
+    <div class="btitle">5 Lessons from Building in Kenya's Arid and Semi-Arid Counties</div>
+    <div class="bexc">Construction in ASAL counties demands a different approach. Our engineers share hard-won lessons from Turkana and Marsabit.</div>
+    <div class="byl"><span class="byd">Jan 8, 2025</span><span class="byd">9 min read</span></div>
+    <button class="brd">Read More →</button>
+  </div>
+</div>
+<div class="bcard" data-cat="insights">
+  <div class="bthumb"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Smart Construction Tech"/></div>
+  <div class="bbody">
+    <span class="pcat pc-i">Insights</span>
+    <div class="btitle">The Convergence of Construction and Technology in Modern Kenya</div>
+    <div class="bexc">Smart buildings and digital project management are no longer optional. We explore how Kenyan contractors are adapting to the digital age.</div>
+    <div class="byl"><span class="byd">Dec 19, 2024</span><span class="byd">6 min read</span></div>
+    <button class="brd">Read More →</button>
+  </div>
+</div>
+<div class="bcard" data-cat="news">
+  <div class="bthumb"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=600&q=80" alt="Road Works Infrastructure"/></div>
+  <div class="bbody">
+    <span class="pcat pc-n">Company News</span>
+    <div class="btitle">LUGARES Partners with Three Counties for 2025 Road Works</div>
+    <div class="bexc">Framework agreements signed with Nakuru, Nyandarua, and Laikipia for a combined KES 800M roads maintenance programme through 2026.</div>
+    <div class="byl"><span class="byd">Dec 5, 2024</span><span class="byd">4 min read</span></div>
+    <button class="brd">Read More →</button>
+  </div>
+</div>
+<div class="bcard" data-cat="cyber">
+  <div class="bthumb"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80" alt="Network Security Servers"/></div>
+  <div class="bbody">
+    <span class="pcat pc-c">Cyber</span>
+    <div class="btitle">Network Security Basics for Kenyan County Governments</div>
+    <div class="bexc">Government institutions hold sensitive citizen data yet run on ageing infrastructure. The minimum security posture every county should achieve.</div>
+    <div class="byl"><span class="byd">Nov 22, 2024</span><span class="byd">10 min read</span></div>
+    <button class="brd">Read More →</button>
+  </div>
+</div>
+<div class="bcard" data-cat="infra">
+  <div class="bthumb"><img src="https://images.unsplash.com/photo-1518098268026-4e43a1a009de?auto=format&fit=crop&w=600&q=80" alt="Civil Engineering Civil Works"/></div>
+  <div class="bbody">
+    <span class="pcat pc-inf">Infrastructure</span>
+    <div class="btitle">Flood Mitigation Engineering: What Worked in Turkana County</div>
+    <div class="bexc">After completing Phase 1, our civil engineers reflect on design decisions, community challenges, and what's planned for Phase 2.</div>
+    <div class="byl"><span class="byd">Nov 10, 2024</span><span class="byd">7 min read</span></div>
+    <button class="brd">Read More →</button>
+  </div>
+</div>
+  </div>
+  <div class="nl-box">
+    <h3 class="nlt">Stay <em>Informed</em></h3>
+    <p class="nld">Get LUGARES news, project updates, and industry insights — no spam, ever.</p>
+    <div class="nlf">
+      <input type="email" class="nli" id="nle" placeholder="Your email address"/>
+      <button class="nlb" onclick="sub()">Subscribe</button>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="fbr">LUGARES Group of Companies</div>
+  <div class="fls"><a href="lug.html" class="fl">Home</a><a href="projects.html" class="fl">Projects</a><a href="lug.html" class="fl" onclick="go('requests')">Contact</a></div>
+  <div class="fcp">© 2025 LUGARES Group of Companies · Nairobi, Kenya</div>
+</footer>
+<script>
+function go(s){sessionStorage.setItem('lugSection',s);}
+function
